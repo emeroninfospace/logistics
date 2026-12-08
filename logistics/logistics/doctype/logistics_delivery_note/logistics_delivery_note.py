@@ -62,7 +62,7 @@ def get_company_address(company):
 			["Address", "disabled", "=", 0],
 		],
 		fields=["name", "is_primary_address"],
-		order_by="is_primary_address desc, creation asc",
+		order_by="`tabAddress`.is_primary_address desc, `tabAddress`.creation asc",
 		limit=1,
 	)
 	return addresses[0].name if addresses else None
